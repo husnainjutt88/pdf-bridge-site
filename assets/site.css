@@ -321,9 +321,7 @@ strong, b { font-weight: 600; }
 .foot-bottom { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; color: var(--faint); font-size: 13px; }
 .foot-bottom a { color: var(--faint); }
 .foot-featured { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; color: var(--faint); font-size: 13px; }
-.foot-featured img { display: block; width: 150px; height: auto; }
-.foot-featured-text { color: var(--muted); font-weight: 600; text-decoration: none; }
-.foot-featured-text:hover { color: var(--ink); text-decoration: underline; }
+.foot-featured img { display: block; width: auto; height: 34px; }
 .foot-featured + .foot-bottom { margin-top: 24px; }
 
 /* ===== The free converter (assets/tool.js) ===================================================== */
