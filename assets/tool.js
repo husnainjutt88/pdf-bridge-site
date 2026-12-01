@@ -2,7 +2,8 @@
  *
  * Every tool page has <section class="try" data-tool="..."> in its hero and loads this file. On a computer
  * it shows a drop zone and converts one file free (the server remembers the computer, so a second try is
- * refused). On a phone or tablet it says the apps are coming soon and offers one email when they are out.
+ * refused). On a phone or tablet the tools a camera is for (ID copy, photos to PDF) work the same way, one free
+ * file per phone; the other tools say the apps are coming soon and offer one email when they are out.
  * <section data-extras="page"> near the end of a page gets the app waitlist and a feedback form.
  * After a conversion, the result asks how it came out.
  */
@@ -24,8 +25,8 @@
     "compress-pdf": { accept: ".pdf,application/pdf", files: 1, verb: "Compress PDF", what: "a PDF", kind: PDF, out: "smaller PDF", level: true,
       note: "Need an exact limit like 100 KB or 200 KB? That's in the PDF Bridge app, coming soon." },
     "image-to-word": { accept: "image/*,.heic", files: 5, verb: "Get the text", what: "photos of text", kind: PHOTO, out: "Word document", more: "Add another photo" },
-    "images-to-pdf": { accept: "image/*,.heic", files: 5, verb: "Make the PDF", what: "photos of pages", kind: PHOTO, out: "PDF", more: "Add another page" },
-    "id-copy": { accept: "image/*,.heic", files: 2, verb: "Make the copy", what: "photos of the front and back", kind: PHOTO, out: "printable PDF", sides: true, more: "Add the photo of the back" },
+    "images-to-pdf": { accept: "image/*,.heic", files: 5, verb: "Make the PDF", what: "photos of pages", kind: PHOTO, out: "PDF", more: "Add another page", phone: true },
+    "id-copy": { accept: "image/*,.heic", files: 2, verb: "Make the copy", what: "photos of the front and back", kind: PHOTO, out: "printable PDF", sides: true, more: "Add the photo of the back", phone: true },
     "fill-pdf": { tool: "form-fields", accept: ".pdf,application/pdf", files: 1, verb: "Find the fields", what: "a PDF form", kind: PDF, out: "filled PDF", form: true }
   };
 
@@ -95,6 +96,17 @@
     if (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) return true;
     if (navigator.userAgentData && navigator.userAgentData.mobile) return true;
     return window.matchMedia && matchMedia("(pointer: coarse)").matches && !matchMedia("(any-pointer: fine)").matches;
+  }
+
+  // This page's free try works here: always on a computer; on a phone only for the phone tools.
+  function tryHere(spec) {
+    return !!spec && (!isPhone() || !!spec.phone);
+  }
+
+  // The page's own tool, when the page has one.
+  function pageSpec() {
+    var box = document.querySelector(".try[data-tool]");
+    return box ? TOOLS[box.getAttribute("data-tool")] : null;
   }
 
   function phoneKind() {
@@ -267,7 +279,7 @@
   function extras(box) {
     var page = box.getAttribute("data-extras") || "home";
     box.innerHTML = "";
-    var heroHasWaitlist = isPhone() && document.querySelector(".try[data-tool]");
+    var heroHasWaitlist = isPhone() && pageSpec() && !pageSpec().phone;
     if (!heroHasWaitlist) {
       box.appendChild(el("div", { class: "panel" }, [
         el("h3", { text: "Get the app when it's out" }),
@@ -302,7 +314,8 @@
     var inner = el("div", { class: "try-card" });
     box.appendChild(inner);
 
-    if (isPhone()) {
+    var phone = isPhone();
+    if (!tryHere(spec)) {
       var copy = el("button", { class: "btn btn-ghost", type: "button", text: "Copy this page's link",
         onclick: function () {
           var url = location.href.split("#")[0];
@@ -321,14 +334,14 @@
 
     inner.appendChild(el("div", { class: "try-head" }, [
       el("h2", { text: "Convert a file free" }),
-      el("p", { text: "Choose " + spec.what + " and get " + (/^[aeiou]/i.test(spec.out) ? "an " : "a ") + spec.out + ". One free file per computer, no account needed." })]));
+      el("p", { text: "Choose " + spec.what + " and get " + (/^[aeiou]/i.test(spec.out) ? "an " : "a ") + spec.out + (phone ? ". One free file on this phone, no account needed." : ". One free file per computer, no account needed.") })]));
     var stage = el("div", { class: "try-stage", "aria-live": "polite" });
     inner.appendChild(stage);
     stage.appendChild(el("div", { class: "try-zone", "aria-hidden": "true", style: "pointer-events:none" }, [
       icon("upload"), el("b", { text: "Checking your free conversion…" })]));
 
     visitor().then(function (who) {
-      return postJSON("/check", { visitor: who });
+      return postJSON("/check", { tool: tool, visitor: who });
     }).then(function (state) {
       if (state.free) picker(); else used(state.message, state.reason);
     }).catch(function () { picker(); });
@@ -342,8 +355,9 @@
       var busyNow = reason === "busy" || reason === "today";
       stage.append(
         el("div", { class: "try-used" }, [
-          el("h3", { text: busyNow ? "Free conversions are busy right now" : "This computer has used its free conversion" }),
-          el("p", { text: message || "This computer has already used its free conversion." }),
+          el("h3", { text: busyNow ? "Free conversions are busy right now" : phone ? "This phone has used its free try" : "This computer has used its free conversion" }),
+          // "Used" is said by the heading; the other reasons (busy, network) need the server's words.
+          reason === "used" ? "" : el("p", { text: message || "The free conversion isn't available right now." }),
           el("p", { text: "The PDF Bridge apps for Android and iPhone are coming soon, with free conversions every week." })]),
         el("h3", { text: "Get an email when the app is out" }), waitlist(page));
     }
@@ -354,10 +368,12 @@
       var need = spec.sides ? 2 : 1;
       var list = el("ul", { class: "try-files", "aria-label": "Chosen files" });
       var input = el("input", { type: "file", accept: spec.accept, multiple: spec.files > 1, class: "try-input", id: "try-file-" + key });
-      var zoneText = el("b", { text: "Drop " + spec.what + " here" });
+      // On a phone there's nothing to drop: the button opens the camera or the photo library.
+      var firstText = phone ? "Take or choose " + spec.what : "Drop " + spec.what + " here";
+      var zoneText = el("b", { text: firstText });
       var zone = el("label", { class: "try-zone", for: "try-file-" + key }, [
         icon("upload"), zoneText,
-        el("span", { class: "or", html: "or <u>choose " + (spec.files > 1 ? "files" : "a file") + "</u>" }),
+        phone ? "" : el("span", { class: "or", html: "or <u>choose " + (spec.files > 1 ? "files" : "a file") + "</u>" }),
         el("small", { text: spec.kind + ", up to " + MAX_MB + " MB" + (spec.files > 1 ? " each" : "") })]);
       var options = el("div", { class: "try-options" });
       var password = null;
@@ -404,7 +420,7 @@
         zone.hidden = full;
         linkArea.hidden = full;
         zone.classList.toggle("small", chosen.length > 0);
-        zoneText.textContent = chosen.length ? (spec.more || "Choose another file") : "Drop " + spec.what + " here";
+        zoneText.textContent = chosen.length ? (spec.more || "Choose another file") : firstText;
         options.hidden = !chosen.length;
         hint.textContent = spec.sides && chosen.length === 1 ? "Now add the photo of the back." : "";
         if (chosen.length >= need) error.textContent = "";
@@ -545,7 +561,7 @@
 
     function send(name, files, extra) {
       var view = working("Uploading…", files);
-      track("web_convert_start", { tool: name });
+      track("web_convert_start", { tool: name, phone: phone });
       upload(name, files, extra).then(function (job) {
         view.note.textContent = "Converting. This usually takes under a minute.";
         return wait(job, job.secret, view).then(function (done) {
@@ -556,7 +572,13 @@
             el("p", { class: "try-note", text: "Download it now: it's deleted from our server within the hour." }),
             el("hr", { class: "try-sep" }),
             feedback(page, { ask: "How did it come out?", textLabel: "Anything we should fix?", placeholder: "A table that moved, a number that's wrong…", short: true })]));
-          track("web_convert_done", { tool: name });
+          if (phone) {
+            // The phone's one free try is used: the app is where the next ones are.
+            stage.append(el("hr", { class: "try-sep" }), el("h3", { text: "More free files every week in the app" }),
+              el("p", { class: "try-note", text: "PDF Bridge for Android and iPhone is almost ready. Leave your email and we'll send one message the day it's out." }),
+              waitlist(page));
+          }
+          track("web_convert_done", { tool: name, phone: phone });
         });
       }).catch(failed);
     }
@@ -649,8 +671,8 @@
   function start() {
     document.querySelectorAll(".try[data-tool]").forEach(mount);
     document.querySelectorAll("[data-extras]").forEach(extras);
-    if (isPhone()) {
-      // The free try is for computers: on a phone, the buttons that lead to it lead to the waitlist instead.
+    if (isPhone() && !tryHere(pageSpec())) {
+      // This page's free try is for computers: on a phone, the buttons that lead to it lead to the waitlist instead.
       var here = document.querySelector(".try-wait");
       document.querySelectorAll(".try-cta").forEach(function (b) { b.remove(); });
       document.querySelectorAll('.site-head a.btn[href="#try"], .site-head a.btn[href="/#start"]').forEach(function (b) {
