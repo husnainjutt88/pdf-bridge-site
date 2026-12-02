@@ -15,6 +15,9 @@
   // Cloudflare Turnstile site key (a free robot check). Empty: none; the server's other limits still apply.
   var TURNSTILE_SITEKEY = "";
   var MAX_MB = 10;
+  // The day the Android app is public on Google Play, put its link here: every "get an email when the app is out"
+  // form then becomes a Google Play button for Android visitors and computers (iPhone visitors keep the email form).
+  var PLAY_URL = "";
 
   var PDF = "PDF";
   var PHOTO = "JPG, PNG or HEIC";
@@ -218,6 +221,11 @@
   // --- the app waitlist and feedback ---------------------------------------------------------------
 
   function waitlist(tool) {
+    if (PLAY_URL && phoneKind() !== "iphone") {
+      var link = PLAY_URL + (PLAY_URL.indexOf("?") < 0 ? "?" : "&") + "utm_source=pdfbridge.app&utm_medium=" + encodeURIComponent(tool || "site");
+      return el("p", { class: "try-wait" }, [
+        el("a", { class: "btn btn-primary", href: link, rel: "noopener", onclick: function () { track("play_click", { tool: tool }); }, text: "Get PDF Bridge on Google Play" })]);
+    }
     var status = el("p", { class: "try-error", role: "alert" });
     var email = el("input", { type: "email", name: "email", autocomplete: "email", placeholder: "name@example.com", "aria-describedby": "" });
     var phone = el("select", { name: "platform" }, [
