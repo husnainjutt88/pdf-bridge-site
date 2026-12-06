@@ -284,12 +284,12 @@ strong, b { font-weight: 600; }
 .doc .card { margin: 24px 0; padding: 20px 24px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
 .doc .muted { color: var(--muted); }
 .table-wrap { overflow-x: auto; margin: 20px 0 24px; border: 1px solid var(--line); border-radius: var(--r); }
-.doc table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.doc table, .table-wrap table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .table-wrap table { margin: 0; }
-.doc th, .doc td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.5; }
-.doc tr:last-child td { border-bottom: 0; }
-.doc th { color: var(--ink); font-weight: 600; background: var(--surface); }
-.doc td { color: var(--text); }
+.doc th, .doc td, .table-wrap th, .table-wrap td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.5; }
+.doc tr:last-child td, .table-wrap tr:last-child td { border-bottom: 0; }
+.doc th, .table-wrap th { color: var(--ink); font-weight: 600; background: var(--surface); }
+.doc td, .table-wrap td { color: var(--text); }
 .tip { margin: 28px 0; padding: 18px 20px; border-radius: var(--r); background: var(--blue-soft); }
 .tip p { margin: 0; color: var(--ink); font-size: 16px; }
 .guide-cta { margin: 48px 0; padding: 28px; border-radius: var(--r-lg); background: var(--navy); color: #fff; }
