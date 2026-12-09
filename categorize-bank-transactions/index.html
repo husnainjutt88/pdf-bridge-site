@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Categorize Bank Statement Transactions in Excel | PDF Bridge</title>
+<meta name="description" content="Add a category to every transaction on a bank statement PDF with your own rules, and get totals by category and by month in the same Excel file.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://pdfbridge.app/categorize-bank-transactions/">
+<meta name="theme-color" content="#121B48">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDF Bridge">
+<meta property="og:title" content="Categorize Bank Statement Transactions in Excel | PDF Bridge">
+<meta property="og:description" content="Add a category to every transaction on a bank statement PDF with your own rules, and get totals by category and by month in the same Excel file.">
+<meta property="og:url" content="https://pdfbridge.app/categorize-bank-transactions/">
+<meta property="og:image" content="https://pdfbridge.app/assets/og/bank-statement-to-excel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Categorize Bank Statement Transactions in Excel | PDF Bridge">
+<meta name="twitter:description" content="Add a category to every transaction on a bank statement PDF with your own rules, and get totals by category and by month in the same Excel file.">
+<meta name="twitter:image" content="https://pdfbridge.app/assets/og/bank-statement-to-excel.jpg">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/InstrumentSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PDF Bridge","item":"https://pdfbridge.app/"},{"@type":"ListItem","position":2,"name":"Categorize bank transactions","item":"https://pdfbridge.app/categorize-bank-transactions/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does it decide the category?","acceptedAnswer":{"@type":"Answer","text":"Your own rules are checked first: if the description contains the words in a rule, the row gets that rule's category. After that, about two dozen common categories are matched on whole words in the description, such as rent, payroll, fuel, insurance or ATM. Anything else is marked Uncategorized."}},{"@type":"Question","name":"Can I use my own category names?","acceptedAnswer":{"@type":"Answer","text":"Yes. A rule sends every description that contains your words to a category with any name you choose, and you can keep up to 300 rules. They are saved on your phone and used again next time."}},{"@type":"Question","name":"What if a category is wrong?","acceptedAnswer":{"@type":"Answer","text":"Tap the Category cell and type the right one, or add a rule and run it again. A rule you add wins over the built-in words, and anything you typed by hand is kept."}},{"@type":"Question","name":"Does it work for a whole year of statements?","acceptedAnswer":{"@type":"Answer","text":"Yes. Combine the statements into one file first, then add categories once. The totals by month then cover the whole year."}},{"@type":"Question","name":"Does it understand UPI, NEFT, ACH or wire transfers?","acceptedAnswer":{"@type":"Answer","text":"Those are ways of paying, not what the payment was for, so they get no category on their own. The rest of the description is still matched, and a rule for the name of the person or company takes care of the others."}},{"@type":"Question","name":"Can I send the categories to my accounting software?","acceptedAnswer":{"@type":"Answer","text":"For Tally, yes: the export can book each voucher against the ledger named like its category. The QuickBooks and Xero files are bank files, so those transactions are categorized inside QuickBooks or Xero after import. The Excel file with categories is yours to keep or share either way."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"You can convert one statement to Excel free right here in your browser, with no account. Categories and totals are part of Pro in the Android and iPhone apps, which are coming soon."}},{"@type":"Question","name":"Is my bank statement kept on your server?","acceptedAnswer":{"@type":"Answer","text":"No. The file is sent over an encrypted connection to be converted and deleted as soon as the result is ready, or after about an hour at most. We never keep a copy."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/icon-128.png" alt="" width="32" height="32">PDF Bridge</a>
+  <nav aria-label="Main">
+    <a href="/#tools">Tools</a>
+    <a href="/guides/">Guides</a>
+    <a href="/bank-statement-to-excel/">Bank statements</a>
+    <a href="/#pricing">Pricing</a>
+    <a href="/support/">Support</a>
+  </nav>
+  <a class="btn btn-primary head-cta" href="#try">Try it free</a>
+</div></header>
+
+<main id="main">
+<section class="hero night">
+  <div class="wrap">
+    <div>
+      <ol class="crumbs"><li><a href="/">PDF Bridge</a></li><li><a href="/#tools">Tools</a></li><li aria-current="page">Categorize bank transactions</li></ol>
+      <h1>Categorize bank statement transactions</h1>
+      <p class="lead">Turn a bank statement PDF into a spreadsheet where every transaction has a category, with totals by category and by month. Rent, fuel, bank charges and other common ones are filled in for you, and your own rules do the rest. Convert a statement to Excel free right here in your browser; categories come with Pro in the Android and iPhone apps, coming soon.</p>
+      <ul class="ticks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Your own rules</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Totals by category and month</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Files deleted after converting</li></ul>
+      <p class="soon">Android and iPhone apps are coming soon. <a href="#notify" data-notify>Get an email when they’re out</a></p>
+    </div>
+    <section class="try" id="try" data-tool="bank-statement" aria-label="Free conversion in your browser"><noscript><p>Turn on JavaScript to convert a file free in your browser.</p></noscript></section>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="prose"><h2>From a long list of payments to totals you can use</h2><p>A converted statement is still only a list. Before it helps with a tax return, a set of accounts or a budget, someone has to go down it row by row, decide what each payment was for, and add it all up.</p><p>PDF Bridge adds a Category column to the statement. Words it knows, like rent, salary, fuel and bank charges, are filled in straight away. For the rest you add a rule once, for example a description that contains "ACME" goes to "Stock purchases", and the rule is used again for the next statement. The totals by category and by month are worked out for you.</p></div>
+</section>
+
+<section class="section wrap">
+  <div class="section-head"><h2>How to categorize a bank statement</h2></div>
+  <ol class="steps"><li><h3>Convert the statement</h3><p>Open the PDF or scan. Every running balance is checked first.</p></li><li><h3>Add categories</h3><p>Common categories are filled in. Add a rule for the rest, or type a category in any row.</p></li><li><h3>Read the totals</h3><p>A sheet of totals by category and one by category and month, in the same Excel file.</p></li></ol>
+</section>
+
+<section class="section wrap">
+  <div class="section-head"><h2>What is added to the spreadsheet</h2></div>
+  <div class="table-wrap"><table>
+<tr><th>Where</th><th>What you get</th></tr>
+<tr><td>Category column</td><td>A category on every transaction, next to the balance. Rows that nothing matches say Uncategorized, so you can see what is left</td></tr>
+<tr><td>Categories sheet</td><td>Money in, money out, net and the number of transactions for each category, with a total</td></tr>
+<tr><td>Category by month sheet</td><td>Each category's net amount month by month, with a total for every month and every category</td></tr>
+</table></div>
+</section>
+
+<section class="section wrap">
+  <div class="section-head"><h2>What the Categories sheet looks like</h2><p>An example with made-up numbers.</p></div>
+  <div class="table-wrap"><table>
+<tr><th class="nw">Category</th><th class="nw">Money in</th><th class="nw">Money out</th><th class="nw">Net</th><th>Transactions</th></tr>
+<tr><td class="nw">Salary</td><td class="nw">6,000.00</td><td class="nw">0.00</td><td class="nw">6,000.00</td><td>2</td></tr>
+<tr><td class="nw">Rent</td><td class="nw">0.00</td><td class="nw">2,400.00</td><td class="nw">-2,400.00</td><td>2</td></tr>
+<tr><td class="nw">Groceries</td><td class="nw">0.00</td><td class="nw">612.35</td><td class="nw">-612.35</td><td>9</td></tr>
+<tr><td class="nw">Utilities</td><td class="nw">0.00</td><td class="nw">231.75</td><td class="nw">-231.75</td><td>3</td></tr>
+<tr><td class="nw">Fuel</td><td class="nw">0.00</td><td class="nw">184.20</td><td class="nw">-184.20</td><td>4</td></tr>
+<tr><td class="nw">Bank charges</td><td class="nw">0.00</td><td class="nw">18.00</td><td class="nw">-18.00</td><td>2</td></tr>
+<tr><td class="nw">Uncategorized</td><td class="nw">150.00</td><td class="nw">96.40</td><td class="nw">53.60</td><td>3</td></tr>
+<tr><td class="nw"><b>Total</b></td><td class="nw"><b>6,150.00</b></td><td class="nw"><b>3,542.70</b></td><td class="nw"><b>2,607.30</b></td><td><b>25</b></td></tr>
+</table></div>
+</section>
+
+<section class="section wrap">
+  <div class="section-head"><h2>Made for real bookkeeping</h2></div>
+  <div class="cards"><div class="card"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v7.5l9.5 9.5 8.5-8.5L11.5 3H4a1 1 0 0 0-1 1z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span><h3>Your rules come first</h3><p>A rule you add wins over the built-in words, and your rules are kept on your phone for the next statement.</p></div><div class="card"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg></span><h3>Your own names</h3><p>Call a category whatever your books call it: a ledger name, a tax line or a client code.</p></div><div class="card"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><h3>Nothing hidden</h3><p>Rows without a category say Uncategorized and are counted, so you know when you are done.</p></div><div class="card"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><h3>Type over any row</h3><p>Tap a Category cell and type. What you typed stays when you run your rules again.</p></div><div class="card"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><h3>A whole year at once</h3><p>Combine a year of statements first, then add categories to all of them in one go.</p></div><div class="card"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h12v14H7a2 2 0 0 0-2 2z"/><path d="M5 19a2 2 0 0 0 2 2h12v-4M9 8h6M9 12h4"/></svg></span><h3>Ready for Tally</h3><p>Export Tally vouchers with each row booked to the ledger named like its category.</p></div></div>
+</section>
+
+<section class="section wrap">
+  <div class="section-head"><h2>Categories that are filled in for you</h2><p>Matched on whole words in the description. A way of paying on its own, like UPI, NEFT, ACH or a wire, says nothing about what was bought, so those rows wait for your rule.</p></div>
+  <ul class="uses"><li>Taxes</li><li>Wages and salaries</li><li>Rent</li><li>Loan repayments</li><li>Insurance</li><li>Fuel</li><li>Utilities</li><li>Meals</li><li>Travel</li><li>Groceries</li><li>Software and subscriptions</li><li>Medical</li><li>Education</li><li>Shopping</li><li>Credit card payments</li><li>Bank charges</li><li>Cash withdrawals</li><li>Salary</li><li>Interest and dividends</li><li>Refunds</li><li>Cash deposits</li><li>Loans received</li><li>Transfers</li></ul>
+</section>
+
+<section class="section wrap">
+  <div class="section-head"><h2>Handy for</h2></div>
+  <ul class="uses"><li>Sole traders and freelancers preparing a tax return</li><li>Bookkeepers coding a client's statement</li><li>Landlords totalling rent in and costs out</li><li>Small business owners watching where the money goes</li><li>Year-end accounts and expense summaries</li><li>A household budget from a real statement</li></ul>
+  <div class="local"><h3>Where people use it</h3><dl><div><dt>United Kingdom</dt><dd>Income and expenses by category for Self Assessment, from accounts with no bank feed. PDF Bridge prepares the spreadsheet only; it does not send anything to HMRC.</dd></div><div><dt>United States and Canada</dt><dd>Name your categories after the lines of your tax return and get a total for each, from a year of PDF statements.</dd></div><div><dt>India</dt><dd>Statements full of UPI, NEFT and IMPS entries: add a rule for each party once, then export Tally vouchers booked to those ledgers.</dd></div><div><dt>Pakistan and the UAE</dt><dd>Fuel, utility and telecom names from the region are recognised, and locked statements emailed by the bank open with their password.</dd></div></dl></div>
+</section>
+
+<section class="section wrap">
+  <div class="section-head"><h2>Categorizing bank transactions: frequently asked questions</h2></div>
+  <div class="faq"><details><summary>How does it decide the category?</summary><p>Your own rules are checked first: if the description contains the words in a rule, the row gets that rule's category. After that, about two dozen common categories are matched on whole words in the description, such as rent, payroll, fuel, insurance or ATM. Anything else is marked Uncategorized.</p></details><details><summary>Can I use my own category names?</summary><p>Yes. A rule sends every description that contains your words to a category with any name you choose, and you can keep up to 300 rules. They are saved on your phone and used again next time.</p></details><details><summary>What if a category is wrong?</summary><p>Tap the Category cell and type the right one, or add a rule and run it again. A rule you add wins over the built-in words, and anything you typed by hand is kept.</p></details><details><summary>Does it work for a whole year of statements?</summary><p>Yes. <a href="/combine-bank-statements/">Combine the statements into one file</a> first, then add categories once. The totals by month then cover the whole year.</p></details><details><summary>Does it understand UPI, NEFT, ACH or wire transfers?</summary><p>Those are ways of paying, not what the payment was for, so they get no category on their own. The rest of the description is still matched, and a rule for the name of the person or company takes care of the others.</p></details><details><summary>Can I send the categories to my accounting software?</summary><p>For Tally, yes: the export can <a href="/bank-statement-to-tally/">book each voucher against the ledger named like its category</a>. The QuickBooks and Xero files are bank files, so those transactions are categorized inside QuickBooks or Xero after import. The Excel file with categories is yours to keep or share either way.</p></details><details><summary>Is it free?</summary><p>You can convert one statement to Excel free right here in your browser, with no account. Categories and totals are part of Pro in the Android and iPhone apps, which are coming soon.</p></details><details><summary>Is my bank statement kept on your server?</summary><p>No. The file is sent over an encrypted connection to be converted and deleted as soon as the result is ready, or after about an hour at most. We never keep a copy.</p></details></div>
+</section>
+
+<section class="section wrap" id="guides"><div class="section-head"><h2>Helpful guides</h2></div><ul class="guide-list"><li><a href="/guides/bank-statement-pdf-to-excel/"><b>How to convert a bank statement PDF to Excel</b><span>Five ways to get a bank statement PDF into Excel, which one fits your statement, and how to check the result.</span></a></li><li><a href="/guides/old-bank-statements-to-excel/"><b>Getting older or PDF-only bank statements into Excel</b><span>Online banking exports usually cover only recent transactions. How to get older, emailed, scanned or PDF-only statements into Excel or CSV.</span></a></li><li><a href="/guides/bank-statement-csv-quickbooks-xero/"><b>Bank statement CSV for QuickBooks and Xero</b><span>The CSV layouts QuickBooks Online and Xero accept for bank statement imports, how to turn a PDF statement into one, and the date and amount mistakes that make imports fail.</span></a></li></ul></section>
+
+<section class="section wrap">
+  <div class="section-head"><h2>Works well with</h2></div>
+  <div class="tools" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"><a class="tool" href="/combine-bank-statements/"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><h3>Combine bank statements</h3><p>Many statements in one file, with duplicates removed and missing months flagged.</p><span class="fmt">PDFs<i aria-hidden="true">→</i><span class="sr"> to </span>One XLSX</span></a><a class="tool" href="/bank-statement-to-tally/"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h12v14H7a2 2 0 0 0-2 2z"/><path d="M5 19a2 2 0 0 0 2 2h12v-4M9 8h6M9 12h4"/></svg></span><h3>Bank statement to Tally</h3><p>Payment and Receipt vouchers, booked to your own ledgers.</p><span class="fmt">PDF<i aria-hidden="true">→</i><span class="sr"> to </span>Tally XML</span></a><a class="tool" href="/bank-statement-to-excel/"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg></span><h3>Bank statement to Excel</h3><p>Every running balance checked, then ready for Excel.</p><span class="fmt">PDF<i aria-hidden="true">→</i><span class="sr"> to </span>XLSX</span></a><a class="tool" href="/bank-statement-to-quickbooks-xero-tally/"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg></span><h3>Bank statement to QuickBooks, Xero, Tally</h3><p>A checked statement as a file your accounting software imports.</p><span class="fmt">PDF<i aria-hidden="true">→</i><span class="sr"> to </span>QBO, CSV, XML</span></a></div>
+</section>
+
+<section class="wrap"><div class="final"><div><h2>Start with a free conversion</h2><p>Convert one statement to Excel free in your browser, no account needed, and see every balance checked. Categories and totals come with Pro in the apps.</p></div><div class="ctas"><a class="btn btn-light try-cta" href="#try">Convert a statement free</a></div></div></section>
+<section class="wrap extras" id="notify" data-extras="categorize-bank-transactions" aria-label="App waitlist and feedback"></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="foot-brand" href="/"><img src="/assets/icon-128.png" alt="" width="30" height="30" loading="lazy">PDF Bridge</a>
+      <p class="about">PDF to Word and Excel, bank statements, scanning, form filling and ID copies. Try one file free in your browser; the Android and iPhone apps are coming soon. Files are deleted after converting.</p>
+    </div>
+    <div><h2>Tools</h2><ul><li><a href="/bank-statement-to-excel/">Bank statement to Excel</a></li><li><a href="/bank-statement-to-quickbooks-xero-tally/">Bank statement to QuickBooks</a></li><li><a href="/bank-statement-to-tally/">Bank statement to Tally</a></li><li><a href="/combine-bank-statements/">Combine bank statements</a></li><li><a href="/categorize-bank-transactions/">Categorize transactions</a></li><li><a href="/pdf-to-excel/">PDF to Excel</a></li><li><a href="/pdf-to-word/">PDF to Word</a></li><li><a href="/image-to-text/">Photo to Word (OCR)</a></li><li><a href="/scan-to-pdf/">Scan to PDF</a></li><li><a href="/compress-pdf/">Compress PDF</a></li><li><a href="/fill-sign-pdf/">Fill &amp; sign PDF forms</a></li><li><a href="/id-card-copy/">ID card copy</a></li></ul></div>
+    <div><h2>App</h2><ul><li><a href="/#notify">Android app (coming soon)</a></li><li><a href="/guides/">Guides</a></li><li><a href="/about/">About</a></li><li><a href="/#pricing">Free and Pro</a></li><li><a href="/#faq">Questions</a></li><li><a href="/support/">Support</a></li></ul></div>
+    <div><h2>Legal</h2><ul><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li><li><a href="/delete-data/">Delete your data</a></li><li><a href="mailto:support@pdfbridge.app">support@pdfbridge.app</a></li></ul></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 PDF Bridge. All rights reserved.</span><span>Microsoft Excel and Word are trademarks of Microsoft. PDF Bridge is not affiliated with Microsoft.</span></div>
+</div></footer>
+<script src="/assets/tool.js" defer></script>
+</body>
+</html>

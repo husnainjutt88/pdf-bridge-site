@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combine Bank Statement PDFs into One Excel File | PDF Bridge</title>
+<meta name="description" content="Turn up to 20 bank statement PDFs into one Excel file in date order. Rows in two statements are kept once, and a missing month is flagged with its amount.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://pdfbridge.app/combine-bank-statements/">
+<meta name="theme-color" content="#121B48">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDF Bridge">
+<meta property="og:title" content="Combine Bank Statement PDFs into One Excel File | PDF Bridge">
+<meta property="og:description" content="Turn up to 20 bank statement PDFs into one Excel file in date order. Rows in two statements are kept once, and a missing month is flagged with its amount.">
+<meta property="og:url" content="https://pdfbridge.app/combine-bank-statements/">
+<meta property="og:image" content="https://pdfbridge.app/assets/og/bank-statement-to-excel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Combine Bank Statement PDFs into One Excel File | PDF Bridge">
+<meta name="twitter:description" content="Turn up to 20 bank statement PDFs into one Excel file in date order. Rows in two statements are kept once, and a missing month is flagged with its amount.">
+<meta name="twitter:image" content="https://pdfbridge.app/assets/og/bank-statement-to-excel.jpg">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/InstrumentSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PDF Bridge","item":"https://pdfbridge.app/"},{"@type":"ListItem","position":2,"name":"Combine bank statements","item":"https://pdfbridge.app/combine-bank-statements/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many bank statements can I combine at once?","acceptedAnswer":{"@type":"Answer","text":"Up to 20 files in one job, each up to 200 pages. A combined file can be combined again with more statements, so you can keep adding to it."}},{"@type":"Question","name":"How does it know a statement is missing?","acceptedAnswer":{"@type":"Answer","text":"It follows the balance. The closing balance of each statement should be the opening balance of the next one. When they differ, the Statements sheet shows the amount that is not accounted for and the two dates it falls between, and the first row after the break is marked. Statements without a balance column can still be combined, but they can't be checked this way."}},{"@type":"Question","name":"What happens when two statements overlap?","acceptedAnswer":{"@type":"Answer","text":"A transaction that an earlier statement already has is kept once, and the Statements sheet says how many duplicates were removed from each statement. Two alike rows inside the same statement are both kept, because they are usually two real payments."}},{"@type":"Question","name":"Do I have to pick the statements in order?","acceptedAnswer":{"@type":"Answer","text":"No. Pick them in any order. Transactions are sorted by date, and every row keeps the name of the statement it came from."}},{"@type":"Question","name":"Does it work with scanned or password-protected statements?","acceptedAnswer":{"@type":"Answer","text":"Yes. Scanned PDFs are read with OCR. If the statements are locked, the app asks for the password once and uses it for every statement in the job, which suits statements from one bank. Statements with different passwords can be converted one at a time and combined afterwards."}},{"@type":"Question","name":"Can I combine statements from two different accounts?","acceptedAnswer":{"@type":"Answer","text":"Combine one account at a time. The balance is followed from statement to statement, so statements from two accounts would show up as breaks. Make one combined file for each account."}},{"@type":"Question","name":"Can I add categories or export the combined file?","acceptedAnswer":{"@type":"Answer","text":"Yes. In the app the combined file opens like any converted statement: add a category to every transaction with totals by category and month, or export it for QuickBooks, Xero or Tally."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"You can convert one statement to Excel free right here in your browser, with no account. Combining statements is part of Pro in the Android and iPhone apps, which are coming soon."}},{"@type":"Question","name":"Are my statements kept on your server?","acceptedAnswer":{"@type":"Answer","text":"No. The files are sent over an encrypted connection to be read and are deleted as soon as the result is ready, or after about an hour at most. We never keep a copy."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/icon-128.png" alt="" width="32" height="32">PDF Bridge</a>
+  <nav aria-label="Main">
+    <a href="/#tools">Tools</a>
+    <a href="/guides/">Guides</a>
+    <a href="/bank-statement-to-excel/">Bank statements</a>
+    <a href="/#pricing">Pricing</a>
+    <a href="/support/">Support</a>
+  </nav>
+  <a class="btn btn-primary head-cta" href="#try">Try it free</a>
+</div></header>
+
+<main id="main">
+<section class="hero night">
+  <div class="wrap">
+    <div>
+      <ol class="crumbs"><li><a href="/">PDF Bridge</a></li><li><a href="/#tools">Tools</a></li><li aria-current="page">Combine bank statements</li></ol>
+      <h1>Combine bank statements into one Excel file</h1>
+      <p class="lead">Give PDF Bridge a year of bank statement PDFs and get one spreadsheet back, in date order. A row that two statements share is kept once, and the balance is followed from each statement into the next, so a missing month shows up as an amount before you start work. Convert one statement to Excel free right here in your browser; combining statements comes with Pro in the Android and iPhone apps, coming soon.</p>
+      <ul class="ticks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Up to 20 statements at once</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Missing months flagged</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Files deleted after converting</li></ul>
+      <p class="soon">Android and iPhone apps are coming soon. <a href="#notify" data-notify>Get an email when they’re out</a></p>
+    </div>
+    <section class="try" id="try" data-tool="bank-statement" aria-label="Free conversion in your browser"><noscript><p>Turn on JavaScript to convert a file free in your browser.</p></noscript></section>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="prose"><h2>A year of statements, and one of them is missing</h2><p>Catch-up bookkeeping usually starts with a folder of PDFs: twelve monthly statements, a few of them overlapping by some days, and one that was never sent. Converting them one by one leaves you with twelve spreadsheets to paste together, and nothing tells you that March is not there.</p><p>PDF Bridge reads every statement, puts all the transactions in one sheet in date order and follows the balance from the end of each statement to the start of the next. Where the two don't meet, it shows the amount that is not accounted for and the two dates it falls between.</p></div>
+</section>
+
+<section class="section wrap">
+  <div class="section-head"><h2>How to combine bank statement PDFs</h2></div>
+  <ol class="steps"><li><h3>Choose the statements</h3><p>Pick all the PDFs at once, up to 20, in any order. Scanned PDFs are read with OCR.</p></li><li><h3>Let it check</h3><p>Every balance is checked, rows shared by two statements are kept once, and each statement is matched to the one before.</p></li><li><h3>Open one file</h3><p>One Excel file with every transaction, a list of the statements and totals by month.</p></li></ol>
+</section>
+
+<section class="section wrap">
+  <div class="section-head"><h2>What is in the combined file</h2></div>
+  <div class="table-wrap"><table>
+<tr><th>Sheet</th><th>What it holds</th></tr>
+<tr><td>Transactions</td><td>Every transaction in date order: date, description, money out, money in and balance, plus the name of the statement each row came from</td></tr>
+<tr><td>Statements</td><td>One line for each statement: the dates it covers, the number of transactions, opening and closing balance, duplicates removed, and whether it joins the one before</td></tr>
+<tr><td>Months</td><td>Money in, money out, net and closing balance for each month, with a total</td></tr>
+</table></div>
+</section>
+
+<section class="section wrap">
+  <div class="section-head"><h2>How a missing month shows up</h2><p>The Statements sheet from an example with made-up numbers. March was never sent, so April does not start where February ends.</p></div>
+  <div class="table-wrap"><table>
+<tr><th class="nw">Statement</th><th class="nw">From</th><th class="nw">To</th><th>Transactions</th><th class="nw">Opening</th><th class="nw">Closing</th><th>Duplicates removed</th><th class="wide">Joins the one before</th></tr>
+<tr><td class="nw">January</td><td class="nw">2026-01-02</td><td class="nw">2026-01-30</td><td>14</td><td class="nw">4,210.00</td><td class="nw">5,032.40</td><td>0</td><td class="wide"></td></tr>
+<tr><td class="nw">February</td><td class="nw">2026-01-30</td><td class="nw">2026-02-27</td><td>11</td><td class="nw">5,032.40</td><td class="nw">4,518.90</td><td>1</td><td class="wide">Yes</td></tr>
+<tr><td class="nw">April</td><td class="nw">2026-04-01</td><td class="nw">2026-04-30</td><td>13</td><td class="nw">3,764.40</td><td class="nw">4,402.15</td><td>0</td><td class="wide"><b>No: 754.50 less than the statement before leaves, between 2026-02-27 and 2026-04-01</b></td></tr>
+</table></div>
+</section>
+
+<section class="section wrap">
+  <div class="section-head"><h2>Made for real statements</h2></div>
+  <div class="cards"><div class="card"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.5"/></svg></span><h3>Missing months flagged</h3><p>The balance is followed from each statement into the next. A break is shown with its amount and its dates.</p></div><div class="card"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><h3>Overlaps handled</h3><p>When two statements cover the same days, a row both of them have is kept once. Two alike rows inside one statement both stay.</p></div><div class="card"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3>Any order</h3><p>Pick the files in any order. Transactions are sorted by date, and each row keeps the name of its statement.</p></div><div class="card"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>Scans and locked PDFs</h3><p>Scanned PDFs are read with OCR. For locked statements, type the password once for the whole job.</p></div><div class="card"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg></span><h3>Totals by month</h3><p>Money in, money out, net and closing balance for every month, with a total for the whole period.</p></div><div class="card"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v5a5 5 0 0 0 5 5h5M17 20v-6M14 17l3 3 3-3"/><path d="M7 20v-3"/></svg></span><h3>Add a month later</h3><p>A combined file can be combined again, so next month's statement goes on the end.</p></div></div>
+</section>
+
+<section class="section wrap">
+  <div class="section-head"><h2>Handy for</h2></div>
+  <ul class="uses"><li>Bookkeepers catching up on a year of statements</li><li>Accountants with client statements sent as PDFs</li><li>Tax returns and year-end accounts</li><li>Checking that no statement is missing</li><li>Landlords and sole traders doing their own books</li><li>Statements older than a bank feed reaches</li></ul>
+  <div class="local"><h3>Where people use it</h3><dl><div><dt>United Kingdom</dt><dd>A full tax year of statements in one spreadsheet, for Self Assessment or as a start on Making Tax Digital records. PDF Bridge prepares the spreadsheet only; it does not send anything to HMRC.</dd></div><div><dt>United States and Canada</dt><dd>Twelve statements in one file for tax season or QuickBooks catch-up work, when the bank feed does not reach back far enough.</dd></div><div><dt>India</dt><dd>A financial year of statements, April to March, in one file, with lakh-style amounts like 1,23,456.00 read as numbers, ready for Tally.</dd></div><div><dt>Pakistan and the UAE</dt><dd>Statements emailed by the bank as locked PDFs: one password opens every statement in the job.</dd></div></dl></div>
+</section>
+
+<section class="section wrap">
+  <div class="section-head"><h2>Combining bank statements: frequently asked questions</h2></div>
+  <div class="faq"><details><summary>How many bank statements can I combine at once?</summary><p>Up to 20 files in one job, each up to 200 pages. A combined file can be combined again with more statements, so you can keep adding to it.</p></details><details><summary>How does it know a statement is missing?</summary><p>It follows the balance. The closing balance of each statement should be the opening balance of the next one. When they differ, the Statements sheet shows the amount that is not accounted for and the two dates it falls between, and the first row after the break is marked. Statements without a balance column can still be combined, but they can't be checked this way.</p></details><details><summary>What happens when two statements overlap?</summary><p>A transaction that an earlier statement already has is kept once, and the Statements sheet says how many duplicates were removed from each statement. Two alike rows inside the same statement are both kept, because they are usually two real payments.</p></details><details><summary>Do I have to pick the statements in order?</summary><p>No. Pick them in any order. Transactions are sorted by date, and every row keeps the name of the statement it came from.</p></details><details><summary>Does it work with scanned or password-protected statements?</summary><p>Yes. Scanned PDFs are read with OCR. If the statements are locked, the app asks for the password once and uses it for every statement in the job, which suits statements from one bank. Statements with different passwords can be converted one at a time and combined afterwards.</p></details><details><summary>Can I combine statements from two different accounts?</summary><p>Combine one account at a time. The balance is followed from statement to statement, so statements from two accounts would show up as breaks. Make one combined file for each account.</p></details><details><summary>Can I add categories or export the combined file?</summary><p>Yes. In the app the combined file opens like any converted statement: <a href="/categorize-bank-transactions/">add a category to every transaction</a> with totals by category and month, or export it for <a href="/bank-statement-to-quickbooks-xero-tally/">QuickBooks, Xero</a> or <a href="/bank-statement-to-tally/">Tally</a>.</p></details><details><summary>Is it free?</summary><p>You can convert one statement to Excel free right here in your browser, with no account. Combining statements is part of Pro in the Android and iPhone apps, which are coming soon.</p></details><details><summary>Are my statements kept on your server?</summary><p>No. The files are sent over an encrypted connection to be read and are deleted as soon as the result is ready, or after about an hour at most. We never keep a copy.</p></details></div>
+</section>
+
+<section class="section wrap" id="guides"><div class="section-head"><h2>Helpful guides</h2></div><ul class="guide-list"><li><a href="/guides/old-bank-statements-to-excel/"><b>Getting older or PDF-only bank statements into Excel</b><span>Online banking exports usually cover only recent transactions. How to get older, emailed, scanned or PDF-only statements into Excel or CSV.</span></a></li><li><a href="/guides/bank-statement-pdf-to-excel/"><b>How to convert a bank statement PDF to Excel</b><span>Five ways to get a bank statement PDF into Excel, which one fits your statement, and how to check the result.</span></a></li><li><a href="/guides/bank-statement-csv-quickbooks-xero/"><b>Bank statement CSV for QuickBooks and Xero</b><span>The CSV layouts QuickBooks Online and Xero accept for bank statement imports, how to turn a PDF statement into one, and the date and amount mistakes that make imports fail.</span></a></li></ul></section>
+
+<section class="section wrap">
+  <div class="section-head"><h2>Works well with</h2></div>
+  <div class="tools" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"><a class="tool" href="/bank-statement-to-excel/"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg></span><h3>Bank statement to Excel</h3><p>Every running balance checked, then ready for Excel.</p><span class="fmt">PDF<i aria-hidden="true">→</i><span class="sr"> to </span>XLSX</span></a><a class="tool" href="/categorize-bank-transactions/"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v7.5l9.5 9.5 8.5-8.5L11.5 3H4a1 1 0 0 0-1 1z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span><h3>Categorize transactions</h3><p>A category on every transaction, with totals by category and month.</p><span class="fmt">Statement<i aria-hidden="true">→</i><span class="sr"> to </span>Totals</span></a><a class="tool" href="/bank-statement-to-tally/"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h12v14H7a2 2 0 0 0-2 2z"/><path d="M5 19a2 2 0 0 0 2 2h12v-4M9 8h6M9 12h4"/></svg></span><h3>Bank statement to Tally</h3><p>Payment and Receipt vouchers, booked to your own ledgers.</p><span class="fmt">PDF<i aria-hidden="true">→</i><span class="sr"> to </span>Tally XML</span></a><a class="tool" href="/bank-statement-to-quickbooks-xero-tally/"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg></span><h3>Bank statement to QuickBooks, Xero, Tally</h3><p>A checked statement as a file your accounting software imports.</p><span class="fmt">PDF<i aria-hidden="true">→</i><span class="sr"> to </span>QBO, CSV, XML</span></a></div>
+</section>
+
+<section class="wrap"><div class="final"><div><h2>Start with one statement, free</h2><p>Convert one statement to Excel free in your browser, no account needed, and see every balance checked. Combining statements comes with Pro in the apps.</p></div><div class="ctas"><a class="btn btn-light try-cta" href="#try">Convert a statement free</a></div></div></section>
+<section class="wrap extras" id="notify" data-extras="combine-bank-statements" aria-label="App waitlist and feedback"></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="foot-brand" href="/"><img src="/assets/icon-128.png" alt="" width="30" height="30" loading="lazy">PDF Bridge</a>
+      <p class="about">PDF to Word and Excel, bank statements, scanning, form filling and ID copies. Try one file free in your browser; the Android and iPhone apps are coming soon. Files are deleted after converting.</p>
+    </div>
+    <div><h2>Tools</h2><ul><li><a href="/bank-statement-to-excel/">Bank statement to Excel</a></li><li><a href="/bank-statement-to-quickbooks-xero-tally/">Bank statement to QuickBooks</a></li><li><a href="/bank-statement-to-tally/">Bank statement to Tally</a></li><li><a href="/combine-bank-statements/">Combine bank statements</a></li><li><a href="/categorize-bank-transactions/">Categorize transactions</a></li><li><a href="/pdf-to-excel/">PDF to Excel</a></li><li><a href="/pdf-to-word/">PDF to Word</a></li><li><a href="/image-to-text/">Photo to Word (OCR)</a></li><li><a href="/scan-to-pdf/">Scan to PDF</a></li><li><a href="/compress-pdf/">Compress PDF</a></li><li><a href="/fill-sign-pdf/">Fill &amp; sign PDF forms</a></li><li><a href="/id-card-copy/">ID card copy</a></li></ul></div>
+    <div><h2>App</h2><ul><li><a href="/#notify">Android app (coming soon)</a></li><li><a href="/guides/">Guides</a></li><li><a href="/about/">About</a></li><li><a href="/#pricing">Free and Pro</a></li><li><a href="/#faq">Questions</a></li><li><a href="/support/">Support</a></li></ul></div>
+    <div><h2>Legal</h2><ul><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li><li><a href="/delete-data/">Delete your data</a></li><li><a href="mailto:support@pdfbridge.app">support@pdfbridge.app</a></li></ul></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 PDF Bridge. All rights reserved.</span><span>Microsoft Excel and Word are trademarks of Microsoft. PDF Bridge is not affiliated with Microsoft.</span></div>
+</div></footer>
+<script src="/assets/tool.js" defer></script>
+</body>
+</html>
